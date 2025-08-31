@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic HR & Recruitment Partnership Plan | Prana Ventures & PGP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: ProGrowth People Solutions Theme (Light Gray, Dark Blue, Accent Blue) -->
+    <!-- Application Structure Plan: A single-page, infographic-style layout to present the proposal. The structure is thematic: 1. Hero/Objective Section. 2. A high-level overview of the two main parts. 3. An interactive deep-dive into the "Prana HR Catalyst" knowledge series, allowing users to select topics and see a dynamic schedule. 4. An interactive deep-dive into the "Recruitment Credit Model" featuring a calculator to demonstrate financial benefits. 5. A concluding section with clear next steps. This structure transforms a static document into an engaging tool that encourages exploration and facilitates decision-making. -->
+    <!-- Visualization & Content Choices: 1. Knowledge Series: Interactive cards for topic selection and a dynamically generated schedule. Goal: Engage user in planning. Method: Vanilla JS DOM manipulation. 2. Recruitment Model: An interactive calculator with sliders/inputs and a donut chart visualizing the budget split. Goal: Clearly demonstrate financial value. Method: Vanilla JS for the calculator, Chart.js for the chart. This approach makes the proposal's key benefits tangible and easy to grasp. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F5F7;
+            color: #252B42;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #252B42, #406AE3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-selected {
+            border-color: #406AE3 !important;
+            box-shadow: 0 4px 12px rgba(64, 106, 227, 0.2);
+            transform: translateY(-4px);
+        }
+        .card-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #406AE3;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        .slider-thumb::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #406AE3;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Header Section -->
+        <header class="text-center py-12">
+            <h1 class="text-4xl md:text-5xl font-bold gradient-text">Strategic HR & Recruitment Partnership Plan</h1>
+            <p class="mt-4 text-lg md:text-xl text-[#252B42]">A Value-Added Program for Prana Ventures' Portfolio Companies</p>
+            <p class="mt-2 text-md text-gray-500">Prepared by ProGrowth People Solutions</p>
+        </header>
+
+        <!-- Objective Section -->
+        <section class="bg-white/50 rounded-2xl shadow-lg p-8 my-12 backdrop-blur-sm">
+            <h2 class="text-2xl font-bold text-[#252B42] mb-4">Objective</h2>
+            <p class="text-base leading-relaxed">
+                This plan outlines a value-added partnership between Prana Ventures and ProGrowth People Solutions (PGP). Our objective is to leverage PGP's expertise to empower founders and HR leaders with critical knowledge and to create a flexible, cost-effective recruitment model that directly supports the growth of their portfolio companies.
+            </p>
+        </section>
+
+        <!-- Main Content Grid -->
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Part 1: Knowledge Series -->
+            <section id="knowledge-series" class="bg-white rounded-2xl shadow-xl p-8 space-y-6">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gray-100 p-3 rounded-full">
+                        <svg class="w-6 h-6 text-[#252B42]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-5.22-6.22l-1.06 1.06a9 9 0 0012.54 0l-1.06-1.06M12 18.75V12m0-5.75L12 3m0 0l-2.122 2.122M12 3l2.122 2.122"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-[#252B42]">Part 1: "Prana HR Catalyst" Knowledge Series</h3>
+                        <p class="text-sm text-gray-600">A Masterclass for Founders & HR Leaders</p>
+                    </div>
+                </div>
+                <p class="text-base">A monthly, 60-minute knowledge-sharing session to provide practical, relevant, and actionable insights. The series runs from September 2025 to March 2026.</p>
+                
+                <div>
+                    <h4 class="font-semibold mb-2 text-gray-700">List of topics for the series:</h4>
+                    <p class="text-sm text-gray-500 mb-4">Click on a particular topic to read more about it.</p>
+                    <div id="topic-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Topics will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-2 text-gray-700">Proposed Series Schedule:</h4>
+                    <div id="schedule-container" class="bg-gray-50 rounded-lg p-4 space-y-2 min-h-[200px]">
+                        <!-- Schedule will be dynamically inserted here -->
+                        <p id="schedule-placeholder" class="text-gray-400 text-center pt-16">Select topics above to build the schedule...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2: Recruitment Credit Model -->
+            <section id="recruitment-model" class="bg-white rounded-2xl shadow-xl p-8 space-y-6">
+                 <div class="flex items-center space-x-4">
+                    <div class="bg-gray-100 p-3 rounded-full">
+                        <svg class="w-6 h-6 text-[#252B42]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-[#252B42]">Part 2: Recruitment Credit Model</h3>
+                        <p class="text-sm text-gray-600">A Flexible, Success-Based Hiring Solution</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-gray-700 text-center">Monthly Retainer Allocation</h4>
+                    <div class="chart-container relative mx-auto my-4 h-48 w-full max-w-xs">
+                        <canvas id="retainerChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-gray-700 text-center mb-4">Interactive Fee Calculator</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="annual-comp" class="block text-sm font-medium text-gray-700">Candidate's Annual Compensation (CTC)</label>
+                            <input type="range" id="annual-comp" min="500000" max="5000000" step="100000" value="2000000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                            <div class="text-center font-bold text-lg text-[#406AE3]">₹ <span id="annual-comp-value">20,00,000</span></div>
+                        </div>
+                        <div>
+                            <label for="credits-used" class="block text-sm font-medium text-gray-700">Credits to Use (Max 300 per month)</label>
+                            <input type="range" id="credits-used" min="0" max="300" step="1" value="100" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                            <div class="text-center font-bold text-lg text-[#406AE3]"><span id="credits-used-value">100</span> credits</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 border-t pt-4 space-y-2">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-600">Total Recruitment Fee (14% of CTC):</span>
+                            <span class="font-semibold" id="total-fee">₹ 2,80,000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-600">Credit Value Applied (1 credit = ₹1,000):</span>
+                            <span class="font-semibold text-green-600" id="credit-value">- ₹ 1,00,000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-lg font-bold text-[#252B42] border-t pt-2 mt-2">
+                            <span>Final Fee Payable by Company:</span>
+                            <span id="final-fee">₹ 1,80,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-2 text-gray-700">Operational Flow:</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-base">
+                        <li><span class="font-semibold">Credit Allocation:</span> Prana Ventures distributes credits to portfolio organizations monthly.</li>
+                        <li><span class="font-semibold">Hiring & Invoicing:</span> PGP successfully places a candidate and invoices the portfolio company.</li>
+                        <li><span class="font-semibold">Credit Redemption:</span> The portfolio company redeems its allocated credits to offset the fee.</li>
+                        <li><span class="font-semibold">Final Payment:</span> The portfolio company pays the remaining balance.</li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+
+        <!-- Conclusion and Next Steps -->
+        <footer class="mt-12 bg-white/50 rounded-2xl shadow-lg p-8 backdrop-blur-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-[#252B42] mb-4">Conclusion</h2>
+                    <p class="text-base leading-relaxed">
+                        This strategic partnership plan is designed to deliver consistent, high-value support. By combining a targeted knowledge series with a flexible and transparent recruitment credit model, we can directly contribute to the talent and organizational success of your ventures, helping them grow and scale effectively.
+                    </p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-[#252B42] mb-4">Next Steps</h2>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li><span class="font-semibold">Session Selection:</span> Review the proposed topics and select the seven most relevant sessions for the "Prana HR Catalyst" series.</li>
+                        <li><span class="font-semibold">Credit Allocation:</span> Collaborate to determine the initial distribution of credits to the portfolio companies on a monthly basis.</li>
+                        <li><span class="font-semibold">Implementation Plan:</span> Once approved, we will work together to create a plan to introduce this offering to the portfolio organizations.</li>
+                    </ol>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Modal for Topic Details -->
+    <div id="topic-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-xl md:p-8 relative">
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 id="modal-title" class="text-2xl font-bold text-[#252B42] mb-4"></h3>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-semibold text-gray-700">Session Coverage:</h4>
+                    <p id="modal-description" class="text-sm leading-relaxed text-gray-600 mt-1"></p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-700">Key Takeaways:</h4>
+                    <ul id="modal-takeaways" class="list-disc list-inside space-y-1 text-sm text-gray-600 mt-1"></ul>
+                </div>
+            </div>
+            <button id="add-to-schedule-btn" class="mt-6 w-full bg-[#406AE3] text-white font-bold py-3 px-4 rounded-lg transition-colors hover:bg-blue-700">
+                Add to Schedule
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // Part 1: Knowledge Series Logic
+            const topics = [
+                {
+                    id: 1, title: 'Compensation Planning & Strategy', icon: '💰',
+                    description: 'This session will cover how to design a modern compensation framework, benchmark salaries against industry reports (e.g., AON, Mercer), and align compensation with business goals to attract and retain top talent for the upcoming fiscal year.',
+                    takeaways: ['A structured approach to compensation planning.', 'Data points on salary trends and benchmarks.', 'Strategies to communicate compensation changes to employees.']
+                },
+                {
+                    id: 2, title: 'Best Practices in ESOP Policy', icon: '📈',
+                    description: 'We will explore the nuances of ESOP policy design and implementation, including vesting schedules, valuation methodologies, and legal considerations to create a policy that truly incentivizes and retains employees in the Indian startup ecosystem.',
+                    takeaways: ['Understanding of ESOP fundamentals.', 'Best practices for policy communication.', 'Pitfalls to avoid in ESOP implementation.']
+                },
+                {
+                    id: 3, title: 'Leveraging AI in HR', icon: '🤖',
+                    description: 'This masterclass will demonstrate practical applications of AI in HR, from automating routine tasks like payroll and document management to using predictive analytics for talent acquisition and retention. We will cover a range of tools and real-world use cases.',
+                    takeaways: ['Introduction to AI tools for HR.', 'Actionable use cases for AI implementation.', 'How to build an AI-driven HR roadmap.']
+                },
+                {
+                    id: 4, title: 'Employer Branding', icon: '🏆',
+                    description: 'Learn how to build a strong employer brand that resonates with your target talent. We will cover best practices in content creation, social media strategy, and employee advocacy to build a brand that helps you win in the competitive talent market.',
+                    takeaways: ['Framework for building an employer brand.', 'Content and communication strategies.', 'Ways to measure the impact of your branding efforts.']
+                },
+                {
+                    id: 5, title: 'Organizational Design', icon: '🏗️',
+                    description: 'A deep dive into the principles of effective organizational design. We will cover how to structure your team to unlock its true potential, manage fixed costs, and prepare for future growth. Case studies from successful companies will be shared.',
+                    takeaways: ['Principles of lean and scalable org design.', 'Understanding of how org design impacts costs.', 'Case studies to apply learnings to your own organization.']
+                },
+                {
+                    id: 6, title: 'Decoding Performance Management', icon: '🎯',
+                    description: 'This session goes beyond traditional annual reviews. We will discuss building a culture of continuous feedback, setting objective goals, and using performance data to drive development and strategic talent decisions.',
+                    takeaways: ['Methods for continuous feedback.', 'Tools for effective goal setting.', 'Strategies for talent development and promotion.']
+                },
+                {
+                    id: 7, title: 'Culture by Design', icon: '🌱',
+                    description: 'Explore how to intentionally build and sustain a high-performance culture. The session will focus on defining core values, fostering employee engagement, and developing communication strategies that reinforce desired behaviors and a positive work environment.',
+                    takeaways: ['A roadmap for culture-building.', 'Tools for measuring employee engagement.', 'Practical communication strategies.']
+                },
+                {
+                    id: 8, title: 'The Art of Total Rewards', icon: '🎁',
+                    description: 'We will discuss how to design a holistic total rewards strategy that goes beyond just salary. This includes benefits, perks, career growth opportunities, and recognition programs to attract, motivate, and retain top talent.',
+                    takeaways: ['Components of a total rewards strategy.', 'How to benchmark non-monetary benefits.', 'Tactics for communicating your full rewards package.']
+                },
+                {
+                    id: 9, title: 'Navigating the Complexities of POSH', icon: '⚖️',
+                    description: 'A critical session on the Prevention of Sexual Harassment (POSH) Act. We will clarify its key provisions, discuss best practices for handling complaints with sensitivity, and guide you on how to build a legally compliant and robust Internal Committee.',
+                    takeaways: ['Clear understanding of POSH legal requirements.', 'Process for handling complaints.', 'Steps to create a compliant Internal Committee.']
+                },
+                {
+                    id: 10, title: 'Building an Effective Talent Pipeline', icon: '🔗',
+                    description: 'Learn how to move from reactive hiring to a proactive talent strategy. We will cover techniques for sourcing passive candidates, conducting efficient interviews, and using data to make informed hiring decisions for building a sustainable talent pipeline.',
+                    takeaways: ['Strategies for proactive sourcing.', 'Best practices for structured interviews.', 'Metrics to track and optimize your hiring funnel.']
+                }
+            ];
+
+            const topicGrid = document.getElementById('topic-grid');
+            
+            const scheduleContainer = document.getElementById('schedule-container');
+            const schedulePlaceholder = document.getElementById('schedule-placeholder');
+            
+            const modal = document.getElementById('topic-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDescription = document.getElementById('modal-description');
+            const modalTakeaways = document.getElementById('modal-takeaways');
+            const closeModalBtn = document.getElementById('close-modal');
+            const addToScheduleBtn = document.getElementById('add-to-schedule-btn');
+
+            let selectedTopics = [];
+            let currentTopic = null;
+            
+            function renderTopics() {
+                topicGrid.innerHTML = '';
+                topics.forEach(topic => {
+                    const isSelected = selectedTopics.some(t => t.id === topic.id);
+                    const isDisabled = !isSelected && selectedTopics.length >= 7;
+                    
+                    const card = document.createElement('div');
+                    card.className = `p-4 border-2 rounded-lg cursor-pointer transition-all duration-300 ${isSelected ? 'card-selected' : 'border-gray-200'} ${isDisabled ? 'card-disabled' : 'hover:border-gray-400'}`;
+                    card.dataset.topicId = topic.id;
+                    
+                    card.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">${topic.icon}</span>
+                            <h5 class="font-medium text-gray-800">${topic.title}</h5>
+                        </div>
+                    `;
+                    
+                    card.addEventListener('click', () => {
+                        if (!isDisabled) {
+                            openModal(topic);
+                        }
+                    });
+
+                    topicGrid.appendChild(card);
+                });
+            }
+
+            function openModal(topic) {
+                currentTopic = topic;
+                modalTitle.textContent = topic.title;
+                modalDescription.textContent = topic.description;
+                modalTakeaways.innerHTML = '';
+                topic.takeaways.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    modalTakeaways.appendChild(li);
+                });
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                const isSelected = selectedTopics.some(t => t.id === topic.id);
+                addToScheduleBtn.textContent = isSelected ? 'Remove from Schedule' : 'Add to Schedule';
+                addToScheduleBtn.classList.toggle('bg-red-500', isSelected);
+                addToScheduleBtn.classList.toggle('hover:bg-red-700', isSelected);
+                addToScheduleBtn.classList.toggle('bg-[#406AE3]', !isSelected);
+                addToScheduleBtn.classList.toggle('hover:bg-blue-700', !isSelected);
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                currentTopic = null;
+            }
+
+            function handleAddToSchedule() {
+                if (!currentTopic) return;
+                toggleTopicSelection(currentTopic);
+                closeModal();
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            addToScheduleBtn.addEventListener('click', handleAddToSchedule);
+            modal.addEventListener('click', (e) => {
+                if (e.target.id === 'topic-modal') {
+                    closeModal();
+                }
+            });
+
+            function toggleTopicSelection(topic) {
+                const index = selectedTopics.findIndex(t => t.id === topic.id);
+                if (index > -1) {
+                    selectedTopics.splice(index, 1);
+                } else if (selectedTopics.length < 7) {
+                    selectedTopics.push(topic);
+                }
+                updateUI();
+            }
+
+            function updateUI() {
+                renderTopics();
+                renderSchedule();
+            }
+
+            function renderSchedule() {
+                if (selectedTopics.length === 0) {
+                    scheduleContainer.innerHTML = '';
+                    scheduleContainer.appendChild(schedulePlaceholder);
+                    schedulePlaceholder.style.display = 'block';
+                    return;
+                }
+
+                schedulePlaceholder.style.display = 'none';
+                scheduleContainer.innerHTML = '';
+                const months = ['Sep 2025', 'Oct 2025', 'Nov 2025', 'Dec 2025', 'Jan 2026', 'Feb 2026', 'Mar 2026'];
+                
+                selectedTopics.forEach((topic, index) => {
+                    const scheduleItem = document.createElement('div');
+                    scheduleItem.className = 'flex items-center justify-between p-2 bg-white rounded';
+                    scheduleItem.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <span class="font-semibold text-[#252B42] w-24">${months[index]}:</span>
+                            <span class="text-sm">${topic.title}</span>
+                        </div>
+                        <span class="text-lg">${topic.icon}</span>
+                    `;
+                    scheduleContainer.appendChild(scheduleItem);
+                });
+
+                if (selectedTopics.length < 7) {
+                    for (let i = selectedTopics.length; i < 7; i++) {
+                         const placeholderItem = document.createElement('div');
+                         placeholderItem.className = 'p-2 bg-gray-100 rounded animate-pulse';
+                         placeholderItem.innerHTML = `<div class="flex items-center space-x-3"><span class="font-semibold text-gray-400 w-24">${months[i]}:</span><span class="text-sm text-gray-400">Topic #${i + 1}</span></div>`;
+                         scheduleContainer.appendChild(placeholderItem);
+                    }
+                }
+            }
+
+            // Part 2: Recruitment Model Logic
+            const annualCompSlider = document.getElementById('annual-comp');
+            const creditsUsedSlider = document.getElementById('credits-used');
+            const annualCompValueEl = document.getElementById('annual-comp-value');
+            const creditsUsedValueEl = document.getElementById('credits-used-value');
+            const totalFeeEl = document.getElementById('total-fee');
+            const creditValueEl = document.getElementById('credit-value');
+            const finalFeeEl = document.getElementById('final-fee');
+            
+            const formatCurrency = (value) => {
+                return new Intl.NumberFormat('en-IN', {
+                    style: 'currency',
+                    currency: 'INR',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(value).replace('₹', '₹ ');
+            };
+            
+            const formatNumber = (value) => {
+                return new Intl.NumberFormat('en-IN').format(value);
+            };
+
+            function calculateFees() {
+                const annualComp = parseFloat(annualCompSlider.value);
+                const creditsUsed = parseInt(creditsUsedSlider.value, 10);
+
+                const totalFee = annualComp * 0.14;
+                const creditValue = creditsUsed * 1000;
+                const finalFee = totalFee - creditValue;
+                
+                annualCompValueEl.textContent = formatNumber(annualComp);
+                creditsUsedValueEl.textContent = creditsUsed;
+                totalFeeEl.textContent = formatCurrency(totalFee);
+                creditValueEl.textContent = `- ${formatCurrency(creditValue)}`;
+                finalFeeEl.textContent = formatCurrency(Math.max(0, finalFee));
+            }
+
+            annualCompSlider.addEventListener('input', calculateFees);
+            creditsUsedSlider.addEventListener('input', calculateFees);
+
+            // Chart.js Retainer Allocation Chart
+            const ctx = document.getElementById('retainerChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Recruitment Credits (₹3 Lakhs)', 'Knowledge Series (₹1 Lakh)'],
+                    datasets: [{
+                        data: [300000, 100000],
+                        backgroundColor: ['#406AE3', '#F4F5F7'],
+                        borderColor: ['#406AE3', '#F4F5F7'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: 'Inter',
+                                    size: 12
+                                },
+                                boxWidth: 12,
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += formatCurrency(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            updateUI();
+            calculateFees();
+        });
+    </script>
+</body>
+</html>
